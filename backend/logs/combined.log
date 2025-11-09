@@ -1,0 +1,8 @@
+{"level":"warn","message":"Firebase credentials not found, falling back to mock OTP","service":"tada-kids-backend","timestamp":"2025-11-09T12:21:42.825Z"}
+{"level":"info","message":"Server is running on port 54112","service":"tada-kids-backend","timestamp":"2025-11-09T12:21:43.271Z"}
+{"level":"warn","message":"Local MongoDB connection failed, starting in-memory database:","service":"tada-kids-backend","timestamp":"2025-11-09T12:21:47.420Z"}
+{"level":"info","message":"In-memory MongoDB started successfully","service":"tada-kids-backend","timestamp":"2025-11-09T12:21:49.567Z"}
+{"level":"warn","message":"Firebase credentials not found, falling back to mock OTP","service":"tada-kids-backend","timestamp":"2025-11-09T13:40:41.048Z"}
+{"level":"info","message":"Server is running on port 5000","service":"tada-kids-backend","timestamp":"2025-11-09T13:40:41.434Z"}
+{"level":"warn","message":"Local MongoDB connection failed, starting in-memory database:","service":"tada-kids-backend","timestamp":"2025-11-09T13:40:45.624Z"}
+{"level":"info","message":"In-memory MongoDB started successfully","service":"tada-kids-backend","timestamp":"2025-11-09T13:40:46.384Z"}
