@@ -52,6 +52,8 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
         errorMessage = 'Too many requests. Please try again later'
       } else if (error.code === 'auth/quota-exceeded') {
         errorMessage = 'SMS quota exceeded. Please try again later'
+      } else if (error.code === 'auth/billing-not-enabled') {
+        errorMessage = 'Firebase billing not enabled. Using mock authentication. Enter OTP: 123456'
       } else if (error.message) {
         errorMessage = error.message
       }

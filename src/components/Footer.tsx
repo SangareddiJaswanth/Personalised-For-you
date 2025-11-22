@@ -3,7 +3,7 @@ import { Heart, Facebook, Instagram, Twitter, Mail, Phone, MapPin } from 'lucide
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-br from-blue-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 border-t-2 border-primary/20 mt-16">
+    <footer className="bg-gradient-to-br from-pink-50 via-white to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 border-t-2 border-primary/20 mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* Company Info */}
@@ -11,7 +11,7 @@ export default function Footer() {
             <div className="flex items-center mb-4">
               <Heart className="h-8 w-8 text-primary mr-2 animate-pulse" />
               <h3 className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                TADA KIDS
+                Soputly
               </h3>
             </div>
             <p className="text-foreground/80 mb-6 text-base md:text-lg leading-relaxed">
@@ -46,7 +46,7 @@ export default function Footer() {
             <div className="space-y-2 text-sm text-foreground/70">
               <div className="flex items-center space-x-2">
                 <Mail className="h-4 w-4 text-primary" />
-                <span>hello@tadakids.com</span>
+                <span>hello@soputly.com</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="h-4 w-4 text-primary" />
@@ -149,7 +149,7 @@ export default function Footer() {
         <div className="border-t border-primary/20 mt-12 pt-8 text-center">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-foreground/70 text-sm md:text-base">
-              © 2024 TADA KIDS. Made with ❤️ for magical moments. All rights reserved.
+              © 2024 Soputly. Made with ❤️ for magical moments. All rights reserved.
             </p>
             <div className="flex items-center space-x-4 text-sm text-foreground/60">
               <Link href="/privacy" className="hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded px-2 py-1">

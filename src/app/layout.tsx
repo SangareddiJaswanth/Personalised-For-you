@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
 
 const interSans = Inter({
   variable: "--font-inter-sans",
@@ -13,7 +14,7 @@ const interMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tada Kids - Personalized Gifts for Children",
+  title: "Soputly - Personalized Gifts for Children",
   description: "Create magical, personalized gifts for the kids in your life. Custom stories, artwork, and more!",
   keywords: "personalized gifts, kids gifts, custom stories, children's artwork, personalized toys",
 };
@@ -40,8 +41,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body
-        className={`${interSans.variable} ${interMono.variable} antialiased min-h-screen bg-gradient-to-br from-blue-50 to-pink-50 dark:from-gray-900 dark:to-gray-800`}
+        className={`${interSans.variable} ${interMono.variable} antialiased min-h-screen bg-pink-50 dark:from-gray-900 dark:to-gray-800`}
       >
+        <Header />
         <div className="relative min-h-screen">
           {children}
         </div>

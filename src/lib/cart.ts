@@ -32,7 +32,7 @@ export function saveCart(cart: CartItem[]): void {
 export function addToCart(product: Product, customization?: any): void {
   const cart = getCart()
   const existingItemIndex = cart.findIndex(
-    item => item.product.id === product.id &&
+    item => item.product.id == product.id &&
     JSON.stringify(item.customization) === JSON.stringify(customization)
   )
 
@@ -57,7 +57,7 @@ export function addToCart(product: Product, customization?: any): void {
 export function removeFromCart(productId: number, customization?: any): void {
   const cart = getCart()
   const filteredCart = cart.filter(
-    item => !(item.product.id === productId &&
+    item => !(item.product.id == productId &&
     JSON.stringify(item.customization) === JSON.stringify(customization))
   )
   saveCart(filteredCart)
@@ -66,7 +66,7 @@ export function removeFromCart(productId: number, customization?: any): void {
 export function updateQuantity(productId: number, quantity: number, customization?: any): void {
   const cart = getCart()
   const itemIndex = cart.findIndex(
-    item => item.product.id === productId &&
+    item => item.product.id == productId &&
     JSON.stringify(item.customization) === JSON.stringify(customization)
   )
 

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { Product } from '@/types'
 import { addToCart } from '@/lib/cart'
-import { Heart, ShoppingCart, Star, Sparkles } from 'lucide-react'
+import { Star, ShoppingCart } from 'lucide-react'
 
 interface ProductCardProps {
   product: Product
@@ -14,10 +14,8 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const [imageError, setImageError] = useState(false)
   const [isAddingToCart, setIsAddingToCart] = useState(false)
-  const [isHovered, setIsHovered] = useState(false)
 
   const handleImageError = () => {
-    console.log('Product image failed to load:', product.image)
     setImageError(true)
   }
 
@@ -25,7 +23,6 @@ export default function ProductCard({ product }: ProductCardProps) {
     setIsAddingToCart(true)
     try {
       addToCart(product)
-      // Optional: Show success message or toast
     } catch (error) {
       console.error('Error adding to cart:', error)
     } finally {
@@ -34,24 +31,21 @@ export default function ProductCard({ product }: ProductCardProps) {
   }
 
   return (
-    <article
-      className="bg-white overflow-hidden group"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <div className="relative aspect-square overflow-hidden">
+    <article className="bg-white overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200 border border-gray-200">
+      {/* Image Container */}
+      <div className="relative aspect-square overflow-hidden bg-gray-100">
         {product.image && !imageError ? (
           product.image.startsWith('http') ? (
             <img
               src={product.image}
-              alt={`${product.display_name} - Personalized gift for kids`}
+              alt={product.display_name}
               className="w-full h-full object-cover"
               onError={handleImageError}
             />
           ) : (
             <Image
               src={product.image}
-              alt={`${product.display_name} - Personalized gift for kids`}
+              alt={product.display_name}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
               className="object-cover"
@@ -60,86 +54,70 @@ export default function ProductCard({ product }: ProductCardProps) {
             />
           )
         ) : (
-          <div className="w-full h-full bg-gray-100 flex items-center justify-center">
-            <div className="text-center">
-              <span className="text-4xl">🎁</span>
-            </div>
-          </div>
+          <div className="w-full h-full flex items-center justify-center text-4xl bg-gray-100">🎁</div>
         )}
 
         {/* Offer Badge */}
         {product.offer_message && (
-          <div className="absolute top-3 left-3 bg-black text-white px-3 py-1 text-xs font-medium tracking-wide uppercase">
+          <div className="absolute top-2 left-2 bg-red-500 text-white px-2 py-1 text-xs font-semibold rounded">
             {product.offer_message}
           </div>
         )}
-
-        {/* Rating Badge */}
-        <div className="absolute top-3 right-3 bg-white/90 text-gray-900 px-2 py-1 text-xs font-medium flex items-center space-x-1">
-          <Star className="h-3 w-3 fill-current" />
-          <span>{product.rating}</span>
-        </div>
       </div>
 
-      <div className="p-6">
-        <h3 className="text-sm font-medium text-gray-900 mb-3 line-clamp-2 leading-tight">
+      {/* Content */}
+      <div className="p-3">
+        {/* Title */}
+        <h3 className="text-xs font-semibold text-gray-900 line-clamp-2 mb-2 min-h-8">
           {product.display_name}
         </h3>
 
-        {/* Rating Stars */}
-        <div className="flex items-center mb-4" role="group" aria-label={`Rating: ${product.rating} out of 5 stars`}>
-          <div className="flex items-center space-x-1">
+        {/* Rating */}
+        <div className="flex items-center gap-1 mb-2">
+          <div className="flex gap-0">
             {[...Array(5)].map((_, i) => (
               <Star
                 key={i}
-                className={`w-3 h-3 ${
-                  i < Math.floor(product.rating) ? 'text-gray-900 fill-current' : 'text-gray-300'
-                }`}
+                className={`w-2.5 h-2.5 ${i < Math.floor(product.rating) ? 'fill-yellow-400 text-yellow-400' : 'text-gray-300'}`}
               />
             ))}
           </div>
-          <span className="text-xs text-gray-500 ml-2">
-            ({product.total_ratings || 'New'})
-          </span>
+          <span className="text-xs text-gray-600">({product.total_ratings || '0'})</span>
         </div>
 
-        {/* Price Section */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-baseline space-x-2">
-            <span className="text-lg font-medium text-gray-900">
-              ₹{product.selling_price}
-            </span>
+        {/* Price */}
+        <div className="mb-3">
+          <div className="flex items-baseline gap-1">
+            <span className="text-sm font-bold text-gray-900">₹{product.selling_price}</span>
             {product.mrp > product.selling_price && (
-              <span className="text-sm text-gray-500 line-through">
-                ₹{product.mrp}
-              </span>
+              <span className="text-xs text-gray-500 line-through">₹{product.mrp}</span>
             )}
           </div>
-          <span className="text-xs text-gray-500 uppercase tracking-wide">
-            {product.processing_time.message}
-          </span>
         </div>
 
-        {/* Action Buttons */}
-        <div className="space-y-2">
+        {/* Delivery Time */}
+        <div className="mb-3 text-xs text-green-600 font-semibold">
+          ✓ Arrives in {product.processing_time.message}
+        </div>
+
+        {/* Buttons */}
+        <div className="flex gap-2">
           <Link
             href={`/product/${product.slug}`}
-            className="w-full bg-black text-white py-3 px-4 text-sm font-medium tracking-wide uppercase hover:bg-gray-900 transition-colors duration-300 flex items-center justify-center"
-            aria-label={`Personalize ${product.display_name}`}
+            className="flex-1 bg-orange-500 text-white py-1.5 px-2 text-xs font-semibold rounded hover:bg-orange-600 transition-colors text-center"
           >
             Personalize
           </Link>
           <button
             onClick={handleAddToCart}
             disabled={isAddingToCart}
-            className="w-full border border-gray-300 text-gray-900 py-3 px-4 text-sm font-medium tracking-wide uppercase hover:bg-gray-900 hover:text-white transition-all duration-300 flex items-center justify-center"
-            title="Add to Cart"
-            aria-label={`Add ${product.display_name} to cart`}
+            className="flex-1 bg-gray-100 text-gray-900 py-1.5 px-2 text-xs font-semibold border border-gray-300 rounded hover:bg-gray-200 transition-colors disabled:opacity-50 flex items-center justify-center gap-1"
           >
-            {isAddingToCart ? (
-              <div className="animate-spin h-4 w-4 border-2 border-gray-900 border-t-transparent rounded-full" />
-            ) : (
-              'Add to Cart'
+            {isAddingToCart ? '...' : (
+              <>
+                <ShoppingCart className="w-3 h-3" />
+                Add
+              </>
             )}
           </button>
         </div>

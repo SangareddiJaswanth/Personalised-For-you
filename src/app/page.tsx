@@ -7,11 +7,11 @@ import { Star, ArrowRight } from 'lucide-react'
 import ProductCard from '@/components/ProductCard'
 import CollectionCard from '@/components/CollectionCard'
 import CategoryCarousel from '@/components/CategoryCarousel'
-import Header from '@/components/Header'
 import HeroCarousel from '@/components/HeroCarousel'
 import { COLLECTIONS, HOME_COLLECTIONS } from '@/lib/constants'
 
 export default function HomePage() {
+
   // Get featured products (top rated from each collection)
   const featuredProducts = COLLECTIONS
     .flatMap(collection => collection.products)
@@ -20,50 +20,36 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <Header />
-
       {/* Hero Carousel */}
       <HeroCarousel />
 
       {/* Features Section */}
-      <section className="py-20 px-8">
+      <section className="py-12 px-8 bg-white">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-16">
-            <div className="text-center">
-              <div className="w-12 h-12 border border-gray-300 flex items-center justify-center mx-auto mb-4">
-                <span className="text-lg">🚚</span>
-              </div>
-              <h3 className="font-light text-gray-900 text-sm tracking-wide uppercase">Free Delivery</h3>
+          <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8">
+            <div className="flex items-center space-x-2">
+              <span className="text-lg">🚚</span>
+              <span className="text-sm font-medium text-gray-700 uppercase tracking-wide">Free Delivery</span>
             </div>
-            <div className="text-center">
-              <div className="w-12 h-12 border border-gray-300 flex items-center justify-center mx-auto mb-4">
-                <span className="text-lg">⚡</span>
-              </div>
-              <h3 className="font-light text-gray-900 text-sm tracking-wide uppercase">Fast Dispatch</h3>
+            <div className="flex items-center space-x-2">
+              <span className="text-lg">⚡</span>
+              <span className="text-sm font-medium text-gray-700 uppercase tracking-wide">Fast Dispatch</span>
             </div>
-            <div className="text-center">
-              <div className="w-12 h-12 border border-gray-300 flex items-center justify-center mx-auto mb-4">
-                <span className="text-lg">🎨</span>
-              </div>
-              <h3 className="font-light text-gray-900 text-sm tracking-wide uppercase">Personalized</h3>
+            <div className="flex items-center space-x-2">
+              <span className="text-lg">🎨</span>
+              <span className="text-sm font-medium text-gray-700 uppercase tracking-wide">Personalized</span>
             </div>
-            <div className="text-center">
-              <div className="w-12 h-12 border border-gray-300 flex items-center justify-center mx-auto mb-4">
-                <span className="text-lg">💪</span>
-              </div>
-              <h3 className="font-light text-gray-900 text-sm tracking-wide uppercase">Durable</h3>
+            <div className="flex items-center space-x-2">
+              <span className="text-lg">💪</span>
+              <span className="text-sm font-medium text-gray-700 uppercase tracking-wide">Durable</span>
             </div>
-            <div className="text-center">
-              <div className="w-12 h-12 border border-gray-300 flex items-center justify-center mx-auto mb-4">
-                <span className="text-lg">📱</span>
-              </div>
-              <h3 className="font-light text-gray-900 text-sm tracking-wide uppercase">Easy Ordering</h3>
+            <div className="flex items-center space-x-2">
+              <span className="text-lg">📱</span>
+              <span className="text-sm font-medium text-gray-700 uppercase tracking-wide">Easy Ordering</span>
             </div>
-            <div className="text-center">
-              <div className="w-12 h-12 border border-gray-300 flex items-center justify-center mx-auto mb-4">
-                <span className="text-lg">✓</span>
-              </div>
-              <h3 className="font-light text-gray-900 text-sm tracking-wide uppercase">Quality Assured</h3>
+            <div className="flex items-center space-x-2">
+              <span className="text-lg">✓</span>
+              <span className="text-sm font-medium text-gray-700 uppercase tracking-wide">Quality Assured</span>
             </div>
           </div>
         </div>

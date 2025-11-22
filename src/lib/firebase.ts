@@ -30,7 +30,7 @@ export const setupRecaptcha = (containerId: string = 'recaptcha-container') => {
   return window.recaptchaVerifier;
 };
 
-// Send OTP function - REAL Firebase with FREE tier (10,000 SMS/month)
+// Send OTP function - REAL Firebase with FREE tier (10,000 SMS/month) + Mock fallback
 export const sendOTP = async (phoneNumber: string) => {
   try {
     console.log('🔄 Setting up Firebase Phone Authentication...');
@@ -65,10 +65,43 @@ export const sendOTP = async (phoneNumber: string) => {
 
       // Handle specific Firebase errors
       if (error.code === 'auth/billing-not-enabled') {
-        console.error('💳 SOLUTION: Enable billing in Firebase Console for FREE tier');
+        console.error('💳 BILLING NOT ENABLED - Using MOCK auth for development');
+        console.error('   For production: Enable billing in Firebase Console');
         console.error('   1. Go to Firebase Console → Project Settings → Usage and billing');
         console.error('   2. Enable billing with a payment method');
         console.error('   3. Get 10,000 FREE SMS per month!');
+
+        // Return mock confirmation result for development
+        return {
+          confirm: async (otp: string) => {
+            if (otp === '123456') {
+              console.log('✅ MOCK OTP verified successfully');
+              const formattedPhone = phoneNumber.startsWith('+') ? phoneNumber : `+91${phoneNumber}`;
+              return {
+                user: {
+                  uid: `mock-${phoneNumber}`,
+                  phoneNumber: formattedPhone,
+                  displayName: `User ${phoneNumber.slice(-4)}`,
+                  email: null,
+                  photoURL: null,
+                  emailVerified: false,
+                  isAnonymous: false,
+                  metadata: {},
+                  providerData: [],
+                  refreshToken: 'mock-token',
+                  tenantId: null,
+                  delete: () => Promise.resolve(),
+                  getIdToken: () => Promise.resolve('mock-id-token'),
+                  getIdTokenResult: () => Promise.resolve({ token: 'mock-id-token', claims: {}, signInProvider: 'phone', signInSecondFactor: null, issuedAtTime: Date.now().toString(), expirationTime: (Date.now() + 3600000).toString(), authTime: Date.now().toString() }),
+                  reload: () => Promise.resolve(),
+                  toJSON: () => ({}),
+                }
+              };
+            } else {
+              throw new Error('Invalid OTP. Use 123456 for mock auth.');
+            }
+          }
+        };
       } else if (error.code === 'auth/quota-exceeded') {
         console.error('📊 SOLUTION: SMS quota exceeded, wait for monthly reset');
         console.error('   FREE tier resets monthly with 10,000 SMS');

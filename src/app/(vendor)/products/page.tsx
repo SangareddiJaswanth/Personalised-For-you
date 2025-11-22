@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import { Package, Plus, Edit, Trash2, Eye, Search, Filter } from 'lucide-react'
 
@@ -18,6 +19,7 @@ interface Product {
 }
 
 export default function AdminProductsPage() {
+  const router = useRouter()
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
   const [currentPage, setCurrentPage] = useState(1)
@@ -157,7 +159,10 @@ export default function AdminProductsPage() {
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Product Management</h1>
             <p className="text-gray-600">Manage your product catalog</p>
           </div>
-          <button className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 flex items-center">
+          <button
+            onClick={() => router.push('./add')}
+            className="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 flex items-center"
+          >
             <Plus className="w-4 h-4 mr-2" />
             Add Product
           </button>

@@ -4,17 +4,17 @@ import { notFound } from 'next/navigation'
 import ProductCard from '@/components/ProductCard'
 import { COLLECTIONS } from '@/lib/constants'
 import { Filter, SortAsc } from 'lucide-react'
-import { useState, use } from 'react'
+import { useState } from 'react'
 
 interface CollectionPageProps {
-  params: Promise<{
+  params: {
     slug: string
-  }>
+  }
 }
 
 
 export default function CollectionPage({ params }: CollectionPageProps) {
-  const { slug } = use(params)
+  const { slug } = params
   const collection = COLLECTIONS.find(c => c.slug === slug)
   const [sortBy, setSortBy] = useState('priority')
   const [filterBy, setFilterBy] = useState('all')
